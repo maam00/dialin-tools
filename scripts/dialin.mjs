@@ -21,7 +21,7 @@ Commands:
   import --help                  Import over Wi-Fi/USB or from a folder with the macOS helper
   native <build|status>          Explicit helper setup; no camera access
   photos --help                  Photo folder → previews/focus crops → agent review → copied selects
-  photos edition --help          Local PDF magazine, carousel and Stories with FujiKit Darkroom (Mac)
+  photos edition --help          Local magazine, carousel and Stories with FujiKit Darkroom (Mac), including --sample
   curate --help                  Validate and sequence supplied photo judgments
   demo --out <new-directory>     Connected offline rehearsal with fixture data
 

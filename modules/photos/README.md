@@ -6,6 +6,12 @@ Prepare labeled contact sheets and previews for Codex/Claude Code; your agent pi
 
 Install [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) **0.6.0 or later** for `--edition`. The Node dispatcher checks `~/Applications/FujiKit Darkroom.app` and then `/Applications/FujiKit Darkroom.app`. To use a trusted development build, add `--app "/path/to/FujiKit Darkroom.app"`. This command runs independently of Python and the camera helper. It makes no camera or provider calls.
 
+**Try Earth from orbit offline.** Darkroom 0.7.1 or later bundles eight NASA photographs. Dial In verifies them against the [public manifest](../../examples/photos/earth-from-orbit/sources.json). Use `--sample` on its own without `--input`. The defaults are five automatic picks and the title *Earth from orbit*. Override them with `--count` and `--title`. Keep `Edition/CREDITS.txt` with the sample layouts.
+
+```sh
+node scripts/dialin.mjs photos edition --sample --out ./earth-edition
+```
+
 **Start with a folder of JPEGs and PNGs.** Darkroom makes automatic local selections. Set `--count` from 1 to 20. The default is 12. Review the result before sharing.
 
 ```sh
@@ -24,7 +30,7 @@ Choose a new output folder outside the input with an existing parent. Progress g
 - `Edition/Carousel/` has 1080 × 1350 JPEGs. `Edition/Stories/` has 1080 × 1920 JPEGs with a matte. Both follow the same order.
 - Keep `Picks/`, `edit.json` and the command receipt private. The copies can contain source camera and location metadata. Inspect the title and visible content of the layouts before sharing.
 
-The separate Darkroom app can import a Dial In planner `plan.json` for camera looks in its graphical interface. Use the app for an explicitly requested USB session. The edition command accepts local folders only.
+The separate Darkroom app can import a Dial In planner `plan.json` for camera looks in its graphical interface. Use the app for an explicitly requested USB session. The edition command works with local folders and the bundled sample.
 
 ## Install and prepare
 

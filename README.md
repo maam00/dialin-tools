@@ -81,6 +81,12 @@ node scripts/dialin.mjs photos edition --input /path/to/trip --out /path/to/trip
 
 Open `Edition/Magazine.pdf` inside the new folder. The matching `Edition/Carousel` and `Edition/Stories` folders contain numbered JPEGs. This [optional Mac workflow](modules/photos/README.md#make-an-edition-on-a-mac) runs locally without Python, camera access or an API key.
 
+Try the eight bundled NASA photographs with Darkroom **0.7.1 or later**. The offline sample selects five images by default and keeps the source credits in `Edition/CREDITS.txt`.
+
+```sh
+node scripts/dialin.mjs photos edition --sample --out ./earth-edition
+```
+
 ## Use it with your coding agent
 
 Open the repository in Codex or Claude Code and ask, for example:
