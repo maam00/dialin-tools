@@ -1,7 +1,7 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { accessSync, constants, statSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const usage = 'dialin photos edition --input FOLDER --out NEW_FOLDER [--title TEXT] [--count 12] [--app PATH.app]';
 const help = `${usage}
@@ -10,7 +10,7 @@ Create a PDF magazine, a 4:5 carousel and matte Stories locally with FujiKit Dar
 Use a JPEG/PNG folder for automatic picks (1–20, default 12), or the full photos finish
 folder to preserve its hash-verified Sequence and title. An explicit title overrides the title.
 Choose a new output outside the input. No camera, Python, network or model required.
-Install FujiKit Darkroom.app in ~/Applications or /Applications, or pass its bundle with --app.`;
+Install FujiKit Darkroom.app 0.6.0 or later in ~/Applications or /Applications, or pass its bundle with --app.`;
 
 function parse(args) {
   const options = new Map();
@@ -44,6 +44,26 @@ function executable(app) {
   }
 }
 
+// Older app bundles ignore --edition and open a window instead of returning a receipt.
+function versionError(path) {
+  const plist = join(dirname(path), '..', 'Info.plist');
+  const unknown = 'Cannot verify the Darkroom version. Install FujiKit Darkroom 0.6.0 or later.';
+  try {
+    if (!statSync(plist).isFile()) return unknown;
+  } catch (error) {
+    // A development fixture can supply just the executable.
+    return error.code === 'ENOENT' ? undefined : unknown;
+  }
+  const result = spawnSync('/usr/bin/plutil', ['-extract', 'CFBundleShortVersionString', 'raw', '-o', '-', plist],
+    { encoding: 'utf8', timeout: 3000, maxBuffer: 4096 });
+  const version = result.stdout?.trim();
+  if (result.status !== 0 || !/^\d+\.\d+(?:\.\d+)?$/.test(version)) return unknown;
+  const [major, minor] = version.split('.').map(Number);
+  if (major === 0 && minor < 6) {
+    return `Found FujiKit Darkroom ${version}. Install 0.6.0 or later for photos edition, or select it with --app PATH.app.`;
+  }
+}
+
 export async function runEdition(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) { console.log(help); return 0; }
   const request = parse(args);
@@ -54,6 +74,8 @@ export async function runEdition(args) {
     console.error('Cannot find FujiKit Darkroom. Install the app with edition support or specify --app PATH.app.');
     return 1;
   }
+  const reason = versionError(path);
+  if (reason) { console.error(reason); return 1; }
   return new Promise((done) => {
     const child = spawn(path, request.native, { stdio: ['ignore', 'pipe', 'inherit'] });
     // Keep progress on stderr. Publish a single JSON receipt only after a successful exit.

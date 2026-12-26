@@ -73,7 +73,7 @@ The finished gallery keeps your Best, Series and Sequence together with the reas
 
 ## Make a travel magazine on a Mac
 
-Install [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) with edition support in your Applications folder. Give it a JPEG or PNG folder for a local automatic edit, or pass the complete output of `photos finish` to keep the reviewed Sequence in its original order.
+Install [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) **0.6.0 or later** in your Applications folder. Give it a JPEG or PNG folder for a local automatic edit, or pass the complete output of `photos finish` to keep the reviewed Sequence in its original order.
 
 ```sh
 node scripts/dialin.mjs photos edition --input /path/to/trip --out /path/to/trip-edition --title "Late Light" --count 12

@@ -83,3 +83,28 @@ test('SIGTERM reaches Darkroom and the bridge cleans up its listeners', mac, asy
   assert.ok(existsSync(marker + '.done'));
   assert.equal(process.listenerCount('SIGTERM'), listeners);
 });
+
+test('old or unreadable bundles never launch, and the first supported release works', mac, (t) => {
+  const { home, app } = fixture(t, `
+    require('node:fs').writeFileSync(process.argv[4], '');
+    console.log(JSON.stringify({schema_version: 'dialin.edition.v1'}));
+  `);
+  const marker = join(home, 'launched');
+  const plist = join(app, 'Contents', 'Info.plist');
+  const args = ['--app', app, '--input', marker, '--out', 'unused'];
+  for (const version of ['0.5.1', 'broken', '0.6.0', '0.10.0', '1.0.0']) {
+    writeFileSync(plist, version === 'broken' ? 'invalid' :
+      `<plist version="1.0"><dict><key>CFBundleShortVersionString</key><string>${version}</string></dict></plist>`);
+    const result = invoke(args);
+    if (version === '0.5.1' || version === 'broken') {
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /0\.6\.0 or later/);
+      assert.equal(result.stdout, '');
+      assert.equal(existsSync(marker), false);
+    } else {
+      assert.equal(result.status, 0, result.stderr);
+      assert.ok(existsSync(marker));
+      rmSync(marker);
+    }
+  }
+});

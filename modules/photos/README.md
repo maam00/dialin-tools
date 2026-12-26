@@ -4,7 +4,7 @@ Prepare labeled contact sheets and previews for Codex/Claude Code; your agent pi
 
 ## Make an edition on a Mac
 
-Install a version of [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) that supports `--edition`. The Node dispatcher checks `~/Applications/FujiKit Darkroom.app` and then `/Applications/FujiKit Darkroom.app`. To use a trusted development build, add `--app "/path/to/FujiKit Darkroom.app"`. This command runs independently of Python and the camera helper. It makes no camera or provider calls.
+Install [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) **0.6.0 or later** for `--edition`. The Node dispatcher checks `~/Applications/FujiKit Darkroom.app` and then `/Applications/FujiKit Darkroom.app`. To use a trusted development build, add `--app "/path/to/FujiKit Darkroom.app"`. This command runs independently of Python and the camera helper. It makes no camera or provider calls.
 
 **Start with a folder of JPEGs and PNGs.** Darkroom makes automatic local selections. Set `--count` from 1 to 20. The default is 12. Review the result before sharing.
 
