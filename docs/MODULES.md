@@ -8,6 +8,7 @@ The desktop CLI is a dispatcher over small callable interfaces. There is no alwa
 | Planner | `createPlan`, `prepareAgentPlan`, `finalizeAgentPlan` in `modules/planner/index.ts` | Request → answer → `dialin.planner.v1` (with informational `community_practice`), plus a readable `plan.md` beside a finalized plan | API only in explicit live mode |
 | Camera | `prepareCamera` in `modules/camera/index.ts`; explicit CLI operation paths; read-only `camera report` and `camera profile` | `dialin.camera-preparation.v1`, `dialin.camera-report.v1`, `dialin.camera-profile-draft.v1` | Preparation none; execution commands explicitly operate a camera |
 | Photos | `modules.photos.prepare`, `crops`, `finish`, `apply_review`, `export_selection`, `looks` | `dialin.photos.v1`, previews, `dialin.photo-crops.v1`, `review-sheet.json` (`dialin.photo-review/1`), `dialin.curation-input/1`, `dialin.photo-results.v1` (Best/Series/Sequence folders, local `index.html` gallery and bounded previews), export receipt | Local files only; originals not mutated |
+| Photo editions | `modules/photos/edition.mjs` → installed FujiKit Darkroom on macOS | JPEG/PNG folder or completed `dialin.photo-results.v1` folder → `dialin.edition.v1` receipt, PDF, carousel, Stories and private picks | Local files only, no camera or provider calls |
 | Curation | `modules.curation.curate` | `dialin.curation-input/1` → `dialin.curation/1` | Pure supplied-data decision/validation; CLI writes requested output |
 | Camera import | Existing `PhotoSource`/`PhotoImporter` with a macOS CLI | Original files + import manifest | Explicit camera/network/file operations; physical qualification separate |
 
@@ -24,6 +25,7 @@ Results are JSON on stdout, or a new file or folder with `--out`; an existing ou
 | `plan` | `1` error (JSON on stderr); `2` finalization saved a reviewable plan that **needs revision**: read its `validation.warnings` |
 | `camera` | `2` invalid input, or a partial `camera report` (the partial JSON is still written); `3` a physical write was **not verified**: inspect the result and the camera before anything else |
 | `photos` | `1` error; `2` command-line usage error |
+| `photos edition` | `1` missing app, unsupported platform or invalid receipt, `2` usage error, native failure status otherwise, `130` interrupted, `143` terminated |
 | `curate` | `2` invalid input or usage error (JSON on stderr) |
 
 ## Desktop defaults

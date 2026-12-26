@@ -71,6 +71,16 @@ The finished gallery keeps your Best, Series and Sequence together with the reas
 
 *NASA archive photographs, selected in a saved review replay. This demonstrates photo selection, not the rendering of the proposed camera looks. [Sources and credits](docs/media/README.md#nasa-gallery-example).*
 
+## Make a travel magazine on a Mac
+
+Install [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) with edition support in your Applications folder. Give it a JPEG or PNG folder for a local automatic edit, or pass the complete output of `photos finish` to keep the reviewed Sequence in its original order.
+
+```sh
+node scripts/dialin.mjs photos edition --input /path/to/trip --out /path/to/trip-edition --title "Late Light" --count 12
+```
+
+Open `Edition/Magazine.pdf` inside the new folder. The matching `Edition/Carousel` and `Edition/Stories` folders contain numbered JPEGs. This [optional Mac workflow](modules/photos/README.md#make-an-edition-on-a-mac) runs locally without Python, camera access or an API key.
+
 ## Use it with your coding agent
 
 Open the repository in Codex or Claude Code and ask, for example:

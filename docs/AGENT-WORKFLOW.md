@@ -44,6 +44,8 @@ Describe each transport by its job: USB-C loads recipes; Bluetooth pairs/backs u
 6. Open the local `index.html` gallery for the photographer and explain the picks in their final order; `RESULTS.md` keeps the text version. Keep the output folder together if moving it. Offer alternatives where the evidence is uncertain; aesthetic disagreement is expected. For a single edit or another tool's selection, `photos apply-review` → `curate` → `photos export` remain available.
 7. To check that the camera shot what was planned, run `photos looks --workspace <ws> --against <camera preparation or plan>`. Matching is by settings; the JPEG does not record which C slot was chosen.
 
+8. For a requested magazine, carousel or Stories on macOS, run `node scripts/dialin.mjs photos edition --input <finished-folder> --out <new-folder>` with [FujiKit Darkroom](../modules/photos/README.md#make-an-edition-on-a-mac) installed. Pass the parent of `results.json` to preserve the verified Sequence. Use a plain JPEG/PNG folder only when automatic selection is intended. Keep the full-resolution copies and receipts private. The local command has no camera route.
+
 Standalone `curate` is a deterministic validator/selector over supplied observations. It does not inspect image pixels; your agent's own review does.
 
 ## Connect the whole shoot

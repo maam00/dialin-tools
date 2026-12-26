@@ -21,6 +21,7 @@ Commands:
   import --help                  Import over Wi-Fi/USB or from a folder with the macOS helper
   native <build|status>          Explicit helper setup; no camera access
   photos --help                  Photo folder → previews/focus crops → agent review → copied selects
+  photos edition --help          Local PDF magazine, carousel and Stories with FujiKit Darkroom (Mac)
   curate --help                  Validate and sequence supplied photo judgments
   demo --out <new-directory>     Connected offline rehearsal with fixture data
 
@@ -65,6 +66,7 @@ export async function main(argv) {
     console.error(describeDoctor(report));
     return report.ready ? 0 : 1;
   }
+  if (command === 'photos' && args[0] === 'edition') return (await import('../modules/photos/edition.mjs')).runEdition(args.slice(1));
   if (command === 'photos') return runPython('../modules/photos/cli.py', args);
   if (command === 'curate') return runPython('../modules/curation/cli.py', args);
   if (command === 'plan') return (await typescriptModule('../modules/planner/cli.ts')).runPlanner(args);

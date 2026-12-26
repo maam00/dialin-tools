@@ -2,6 +2,30 @@
 
 Prepare labeled contact sheets and previews for Codex/Claude Code; your agent picks your Best, your strongest Series and the day's Sequence; one command validates them and copies the originals into folders. This is a desktop workflow with no iPhone, camera connection, native build or separate AI API account.
 
+## Make an edition on a Mac
+
+Install a version of [FujiKit Darkroom](https://github.com/maam00/fujikit/tree/main/Apps/Darkroom) that supports `--edition`. The Node dispatcher checks `~/Applications/FujiKit Darkroom.app` and then `/Applications/FujiKit Darkroom.app`. To use a trusted development build, add `--app "/path/to/FujiKit Darkroom.app"`. This command runs independently of Python and the camera helper. It makes no camera or provider calls.
+
+**Start with a folder of JPEGs and PNGs.** Darkroom makes automatic local selections. Set `--count` from 1 to 20. The default is 12. Review the result before sharing.
+
+```sh
+node scripts/dialin.mjs photos edition --input /path/to/trip --out /path/to/trip-edition --title "Late Light" --count 12
+```
+
+**Use the photographer's reviewed edit.** Point to the whole `photos finish` result folder containing `results.json` and `Sequence/`. Passing just the `Sequence/` subfolder starts a fresh automatic selection. Darkroom verifies the recorded file hashes, preserves the order of all 1–20 Sequence photos and uses the Sequence title unless you supply `--title`. The count option only affects automatic picks. Changed files or invalid results stop the export.
+
+```sh
+node scripts/dialin.mjs photos edition --input .dialin/my-shoot-finished-v1 --out .dialin/edition-v1
+```
+
+Choose a new output folder outside the input with an existing parent. Progress goes to stderr. Success prints a `dialin.edition.v1` JSON receipt to stdout. On failure or interruption, inspect any partial folder and choose a fresh destination before retrying.
+
+- `Edition/Magazine.pdf` contains the opening title and numbered spreads.
+- `Edition/Carousel/` has 1080 × 1350 JPEGs. `Edition/Stories/` has 1080 × 1920 JPEGs with a matte. Both follow the same order.
+- Keep `Picks/`, `edit.json` and the command receipt private. The copies can contain source camera and location metadata. Inspect the title and visible content of the layouts before sharing.
+
+The separate Darkroom app can import a Dial In planner `plan.json` for camera looks in its graphical interface. Use the app for an explicitly requested USB session. The edition command accepts local folders only.
+
 ## Install and prepare
 
 From the repository root:

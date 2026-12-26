@@ -14,6 +14,7 @@ STEPS = """steps: prepare -> your agent opens the contact sheets and fills revie
        -> finish (validates Best, Series and Sequence; copies originals and creates a local gallery)
    or: apply-review -> curate (one validated edit) -> export
   looks: compare the Fujifilm looks recorded in the photos with the slots meant to be on the camera
+  optional on Mac: node scripts/dialin.mjs photos edition --help (FujiKit Darkroom)
 See the workspace's REVIEW.md and modules/photos/README.md."""
 
 
