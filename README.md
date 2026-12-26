@@ -6,6 +6,8 @@
 
 **Your Fuji, with a photography assistant. Describe the shoot. Review seven looks. Load your camera. Come home to a considered photo edit.**
 
+**Which cameras work?** Check [FujiKit’s model and firmware table](https://github.com/maam00/fujikit#camera-compatibility--adding-your-body) for current camera support. Dial In itself supports USB slot writes only on the X100VI with firmware 1.10, tested on a Mac. You can plan looks and review JPEG or PNG folders without a camera.
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workflow-poster.png">
   <img src="docs/media/workflow.gif" width="600" alt="A stationary camera beside seven proposed looks, with slots C1 through C7 highlighted in turn">
